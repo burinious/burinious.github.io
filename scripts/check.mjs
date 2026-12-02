@@ -6,7 +6,7 @@ import { allowedDisclosures, allowedEvidenceStates, allowedStatuses, profile, pr
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requiredFiles = [
   'index.html', 'src/app.js', 'src/data.js', 'src/styles.css', 'public/favicon.svg',
-  'public/robots.txt', 'public/sitemap.xml', 'public/cv-placeholder.md'
+  'public/robots.txt', 'public/sitemap.xml', 'public/cv.pdf'
 ];
 const forbiddenClaims = [/\b\d+\s*\+?\s*(years?|clients?|projects?|awards?)\b/i, /InternoPay/i, /105\s+happy/i, /70\s+completed/i];
 const errors = [];

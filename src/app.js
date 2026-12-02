@@ -118,7 +118,7 @@ function renderHome() {
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">Product systems / Nigeria</div>
+          <div class="eyebrow">Product systems</div>
           <h1 id="hero-title" class="display">${escapeHtml(profile.headline).replace('practical digital systems', '<em>practical digital systems</em>')}</h1>
           <p class="lede">${escapeHtml(profile.intro)}</p>
           <div class="button-row"><a class="button button-primary" href="#/work">Explore the work <span aria-hidden="true">↗</span></a><a class="button button-muted" href="#/about">How I work</a></div>
@@ -162,7 +162,7 @@ function renderContactCta() {
 }
 
 function renderAbout() {
-  return `<section class="page-intro"><div class="eyebrow">About Burinious</div><h1 class="display">Engineering is how I make the idea usable.</h1><p class="lede">${escapeHtml(profile.bio)} I bring a builder’s attention to detail and a product person’s attention to purpose.</p><div class="button-row"><a class="button button-primary" href="./public/cv-placeholder.md" download>CV pending approval <span aria-hidden="true">↓</span></a><a class="button button-muted" href="#/contact">Get in touch</a></div></section>
+  return `<section class="page-intro"><div class="eyebrow">About Burinious</div><h1 class="display">Engineering is how I make the idea usable.</h1><p class="lede">${escapeHtml(profile.bio)} I bring a builder’s attention to detail and a product person’s attention to purpose.</p><div class="button-row"><a class="button button-primary" href="./public/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a><a class="button button-muted" href="#/contact">Get in touch</a></div></section>
     <section class="section"><div class="capability-layout"><div><div class="eyebrow">Positioning</div><h2 class="section-title">One practice,<br>four lenses.</h2></div><div class="capability-list">${profile.supportingRoles.map((role, index) => `<div class="capability-item"><span class="capability-number">0${index + 1}</span><span class="capability-name">${escapeHtml(role)}</span><span class="capability-detail">A perspective I bring to the same problem</span></div>`).join('')}</div></div></section>
     ${renderExperienceSection()}
     <section class="section section-tight"><div class="section-head"><div><div class="eyebrow">Evidence and boundaries</div><h2 class="section-title">Useful context,<br>carefully shared.</h2></div><p class="section-note">The portfolio separates public evidence, sanitized work, and information that still needs confirmation.</p></div><div class="project-grid">${profile.publicEvidence.map((item, index) => `<article class="project-card" style="grid-column:span 6;min-height:240px"><div class="project-meta"><span>0${index + 1}</span><span>·</span><span>Portfolio note</span></div><h3 class="project-title">${index === 0 ? 'Start with what is observable.' : 'Do not confuse polish with proof.'}</h3><p class="project-summary">${escapeHtml(item)}</p></article>`).join('')}</div></section>`;
@@ -183,7 +183,7 @@ function renderCaseStudy(slug) {
 }
 
 function renderContact() {
-  return `<section class="page-intro"><div class="eyebrow">Contact</div><h1 class="display">Let’s make the next step clearer.</h1><p class="lede">For product engineering, full-stack delivery, technical product management, or ICT systems work, email is the most direct route.</p></section><section class="section"><div class="contact-panel"><div><div class="eyebrow">Direct line</div><h2 class="display">${escapeHtml(profile.email)}</h2><p class="lede">I’m based in Nigeria and open to conversations with teams building practical products across borders.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Send an email <span aria-hidden="true">↗</span></a><a class="contact-link" href="./public/cv-placeholder.md" download>CV release note <span aria-hidden="true">↓</span></a></div></div></section>`;
+  return `<section class="page-intro"><div class="eyebrow">Contact</div><h1 class="display">Let’s make the next step clearer.</h1><p class="lede">For product engineering, full-stack delivery, technical product management, or ICT systems work, email is the most direct route.</p></section><section class="section"><div class="contact-panel"><div><div class="eyebrow">Direct line</div><h2 class="display">${escapeHtml(profile.email)}</h2><p class="lede">I work globally and collaborate with teams across time zones.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Send an email <span aria-hidden="true">↗</span></a><a class="contact-link" href="./public/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></div></section>`;
 }
 
 function renderNotFound() {

@@ -33,13 +33,13 @@ The project directory contains the eleven named projects from the brief. Six are
 
 The current public GitHub profile and live site were audited as context. The older site’s legacy numeric claims and generic testimonials were not carried forward.
 
-## CV release step
+## CV release
 
-The download buttons currently point to `public/cv-placeholder.md`, which makes the missing approval explicit without creating a broken link. Add an approved `public/cv.pdf`, then update the two links in `src/app.js` before publishing.
+The About and Contact download buttons point to the approved `public/cv.pdf`.
 
 ## GitHub Pages deployment
 
-1. Add the approved `public/cv.pdf` and any cleared project screenshots.
+1. Add any cleared project screenshots.
 2. Run `npm.cmd test`, `npm.cmd run check`, and `npm.cmd run build`.
 3. Publish the repository root through GitHub Pages, or publish the `dist/` directory using the repository’s chosen Pages workflow.
 4. Verify the deployed URL, hash routes, CV download, theme switch, and external links.
