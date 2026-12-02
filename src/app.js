@@ -1,5 +1,4 @@
 import { capabilities, experience, homepageProjects, profile, projects } from './data.js';
-import './styles.css';
 
 const app = document.querySelector('#app');
 const header = document.querySelector('[data-site-header]');
