@@ -6,7 +6,7 @@
   --surface-strong: #282e2e;
   --ink: #f4f3ec;
   --ink-muted: #a4aaa7;
-  --ink-faint: #727b77;
+  --ink-faint: #99a29d;
   --line: rgba(244, 243, 236, .14);
   --line-strong: rgba(244, 243, 236, .28);
   --accent: #6e91ff;
@@ -33,10 +33,10 @@ html[data-theme='light'] {
   --surface-strong: #f7f6f0;
   --ink: #171a19;
   --ink-muted: #59625e;
-  --ink-faint: #7e8682;
+  --ink-faint: #59625e;
   --line: rgba(23, 26, 25, .13);
   --line-strong: rgba(23, 26, 25, .26);
-  --accent: #315fe0;
+  --accent: #2853ce;
   --accent-strong: #1e49ca;
   --accent-soft: rgba(49, 95, 224, .10);
   --positive: #3f8457;
@@ -110,7 +110,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .link-arrow:hover::after { transform: translate(3px, -3px); }
 
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 2rem; }
-.availability { color: var(--muted); font-size: .88rem; letter-spacing: .02em; }
+.availability { color: var(--ink-muted); font-size: .88rem; letter-spacing: .02em; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; font-family: var(--mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
 .button:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
 .button-primary { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }

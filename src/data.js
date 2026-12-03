@@ -84,8 +84,8 @@ export const projects = [
     requirements: ['Reliable transaction workflows', 'Clear operational visibility', 'Safe handling of confidential business context'],
     architecture: [{ label: 'Interface', name: 'Business workflow' }, { label: 'Services', name: 'Payment logic' }, { label: 'Ops', name: 'State & exceptions' }],
     stack: ['Full-stack product', 'B2B payments', 'Confidential systems'],
-    decisions: ['Use only an anonymized project name.', 'Describe system responsibilities without exposing private implementation.', 'Do not publish financial figures, URLs, source code, or screenshots.'],
-    challenges: ['Balancing useful case-study detail with confidentiality constraints.'],
+    decisions: [],
+    challenges: [],
     results: 'Contributed to customer and staff workflows, transaction security and payout handling.',
     statusDetail: 'Private/confidential engagement; sanitized description only.',
     links: [], visual: 'payments', accent: '#1e2a22'
@@ -114,7 +114,7 @@ export const projects = [
     requirements: ['Timetable scheduling', 'Hall allocation', 'Schedule publication and exports'],
     architecture: [{ label: 'Exams', name: 'Course data' }, { label: 'Schedule', name: 'Timetable logic' }, { label: 'Operations', name: 'Publish & export' }],
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
-    decisions: ['Keep scheduling, allocation, and publication as distinct steps.', 'Make operational ownership visible.', 'Keep institutional data out of the public case study.'],
+    decisions: ['Keep scheduling, allocation, and publication as distinct steps.', 'Make operational ownership visible.'],
     challenges: ['Coordinating timetable changes and operational handoffs without exposing institutional data.'],
     results: 'Co-developed scheduling, hall allocation, timetable publication and exports.',
     statusDetail: 'Institutional examination scheduling application; public details are limited to the system boundary.',
@@ -146,8 +146,8 @@ export const projects = [
     requirements: ['Structured identity records', 'Role-aware operational workflow', 'Safe handling of institutional data'],
     architecture: [{ label: 'Records', name: 'Identity data' }, { label: 'Workflow', name: 'Review & issue' }, { label: 'Operations', name: 'Ownership' }],
     stack: ['Institutional workflow', 'Identity records', 'Review and issue'],
-    decisions: ['Prioritize correctness and traceability.', 'Keep confidential data out of the portfolio.', 'Show system responsibility rather than fabricated UI screens.'],
-    challenges: ['No public screenshots, metrics, or deployment details are included.'],
+    decisions: ['Prioritize correctness and traceability.'],
+    challenges: [],
     results: '',
     statusDetail: 'Institutional work; public details are intentionally scoped to the workflow.',
     links: [], visual: 'identity', accent: '#22251c'
@@ -161,8 +161,8 @@ export const projects = [
     requirements: ['Brand-led presentation', 'Mobile-first discovery', 'Clear conversion path'],
     architecture: [{ label: 'Brand', name: 'Visual language' }, { label: 'Content', name: 'Offer & proof' }, { label: 'Action', name: 'Contact' }],
     stack: ['Client web experience', 'Brand presentation', 'Contact flow'],
-    decisions: ['Keep the product focused on the client’s real offer.', 'Do not publish unapproved assets.', 'Avoid implying launch or performance without confirmation.'],
-    challenges: ['Client approval and public distribution remain restricted.'],
+    decisions: ['Keep the product focused on the client’s real offer.'],
+    challenges: [],
     results: '',
     statusDetail: 'Client work; public details are limited to the product experience boundary.',
     links: [], visual: 'brand', accent: '#302319'
@@ -177,8 +177,8 @@ export const projects = [
     requirements: ['Clear positioning', 'Trust-building information architecture', 'Low-friction contact path'],
     architecture: [{ label: 'Positioning', name: 'Value story' }, { label: 'Proof', name: 'Relevant context' }, { label: 'Action', name: 'Conversation' }],
     stack: ['Client web experience', 'Service positioning', 'Conversation path'],
-    decisions: ['Use editorial hierarchy to support trust.', 'Keep claims tied to supplied information.', 'Treat the final launch state as unconfirmed until approved.'],
-    challenges: ['Client approval and public distribution remain restricted.'],
+    decisions: ['Use editorial hierarchy to support trust.'],
+    challenges: [],
     results: '',
     statusDetail: 'Client work; public details are limited to the product experience boundary.',
     links: [], visual: 'advisory', accent: '#222c31'
@@ -208,8 +208,8 @@ export const projects = [
     requirements: ['Structured discovery', 'Useful listing context', 'A clear next action'],
     architecture: [{ label: 'Supply', name: 'Listings' }, { label: 'Discovery', name: 'Search & browse' }, { label: 'Intent', name: 'Contact or buy' }],
     stack: ['Marketplace', 'Web application', 'Discovery workflow'],
-    decisions: ['Keep discovery legible.', 'Treat trust signals as product infrastructure.', 'Hold outcome claims until verified.'],
-    challenges: ['Project scope and public distribution details are intentionally limited.'],
+    decisions: ['Keep discovery legible.', 'Treat trust signals as product infrastructure.'],
+    challenges: [],
     results: '',
     statusDetail: 'Development-stage marketplace concept; public details are intentionally limited.',
     links: [], visual: 'market', accent: '#292319'
@@ -224,7 +224,7 @@ export const projects = [
     requirements: ['Source-led Yoruba history and folklore stories', 'Narrative scripting for short-form video', 'Repeatable automated production workflow'],
     architecture: [{ label: 'Source', name: 'History & folklore' }, { label: 'Story', name: 'Narrative script' }, { label: 'Video', name: 'Short-form output' }],
     stack: ['Storytelling workflow', 'Short-form video', 'Automation'],
-    decisions: ['Preserve story context and attribution.', 'Keep the production steps repeatable.', 'Separate project direction from audience or performance claims.'],
+    decisions: ['Preserve story context and attribution.', 'Keep the production steps repeatable.'],
     challenges: ['Balancing cultural context, narrative clarity, and repeatable video production.'],
     results: '',
     statusDetail: 'Development-stage Yoruba history and folklore storytelling and automated short-form video project.',
@@ -233,3 +233,4 @@ export const projects = [
 ];
 
 export const homepageProjects = ['sapatracker', 'exam-pilot', 'b2b-payments-platform', 'nailfolio', 'bouesti-ai-assistant', 'oju-luxe-hair'].map((slug) => projects.find((project) => project.slug === slug));
+export const directoryProjects = [...homepageProjects, ...projects.filter((project) => !project.featured)];

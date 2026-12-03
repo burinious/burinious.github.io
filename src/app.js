@@ -1,4 +1,4 @@
-import { capabilities, experience, homepageProjects, profile, projects } from './data.js';
+import { capabilities, directoryProjects, experience, homepageProjects, profile, projects } from './data.js';
 import { resumeConfig } from './config.js';
 
 const app = document.querySelector('#app');
@@ -38,10 +38,10 @@ function renderHeader() {
   const theme = document.documentElement.dataset.theme || 'dark';
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   header.innerHTML = `
-    <a class="brand" href="#/" aria-label="Burinious home">
+    <a class="brand" href="#/" aria-label="B Burinious / systems home">
       <span class="brand-mark" aria-hidden="true">B</span>
       <span class="brand-word">Burinious</span>
-      <span class="brand-sub">/ systems</span>
+      <span class="brand-sub" aria-hidden="true">/ systems</span>
     </a>
     <nav class="site-nav" data-nav aria-label="Primary navigation">
       ${navLink('/', 'Home', current, 'home')}
@@ -79,7 +79,7 @@ function renderVisual(project) {
   const graphic = project.visual === 'payments' || project.visual === 'assistant' || project.visual === 'bot'
     ? '<div class="visual-flow"><span>01</span><b>→</b><span>02</span><b>→</b><span>03</span></div>'
     : '<div class="visual-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
-  return `<div class="project-visual" style="--visual-bg:${escapeHtml(project.accent)}" aria-label="Illustrative system summary for ${escapeHtml(project.name)}">
+  return `<div class="project-visual" style="--visual-bg:${escapeHtml(project.accent)}">
     <div class="visual-topline"><span>${escapeHtml(project.shortName)}</span></div>
     <div class="visual-title">${escapeHtml(title)}</div>${graphic}
   </div>`;
@@ -90,10 +90,10 @@ function renderStatus(project) {
   return `<span class="status ${statusClass}">${escapeHtml(project.publicStatus)}</span>`;
 }
 
-function renderProjectCard(project) {
+function renderProjectCard(project, heading = 'h3') {
   return `<article class="project-card" data-disclosure="${escapeHtml(project.disclosure)}" data-status="${escapeHtml(project.status)}">
-    <a href="#/work/${escapeHtml(project.slug)}" aria-label="Read the ${escapeHtml(project.name)} case study">${renderVisual(project)}</a>
-    <h3 class="project-title"><a href="#/work/${escapeHtml(project.slug)}">${escapeHtml(project.name)}</a></h3>
+    <a href="#/work/${escapeHtml(project.slug)}">${renderVisual(project)}</a>
+    <${heading} class="project-title"><a href="#/work/${escapeHtml(project.slug)}">${escapeHtml(project.name)}</a></${heading}>
     <p class="project-summary">${escapeHtml(project.summary)}</p>
     <div class="project-footer">${renderStatus(project)}<a class="link-arrow" href="#/work/${escapeHtml(project.slug)}">Case study</a></div>
   </article>`;
@@ -123,7 +123,7 @@ function renderHome() {
 
     <section class="section" aria-labelledby="selected-work-title">
       <div class="section-head"><div><div class="eyebrow">Selected work</div><h2 id="selected-work-title" class="section-title">Systems with a job to do.</h2></div><p class="section-note">A considered set of products, institutional systems, and confidential work. Explore the workflows and engineering decisions behind each one.</p></div>
-      <div class="project-grid">${homepageProjects.map(renderProjectCard).join('')}</div>
+      <div class="project-grid">${homepageProjects.map((project) => renderProjectCard(project)).join('')}</div>
       <div class="button-row"><a class="link-arrow" href="#/work">View the full project directory</a></div>
     </section>
 
@@ -166,14 +166,14 @@ function renderWork() {
   const filterButtons = [
     ['all', 'All work'], ['personal', 'Personal'], ['client', 'Client'], ['institutional', 'Institutional'], ['confidential', 'Confidential']
   ];
-  return `<section class="page-intro"><div class="eyebrow">Project directory</div><h1 class="display">A portfolio of working ideas and real systems.</h1><p class="lede">Browse by context. Public status labels describe each project; confidential and institutional details stay appropriately limited.</p></section><section class="section section-tight"><div class="directory-toolbar"><div class="filter-group" role="group" aria-label="Filter projects">${filterButtons.map(([value, label], index) => `<button class="filter-button" type="button" data-filter="${value}" aria-pressed="${index === 0 ? 'true' : 'false'}">${label}</button>`).join('')}</div><span class="result-count" data-result-count>${projects.length} projects</span></div><div class="directory-grid" data-directory>${projects.map(renderProjectCard).join('')}</div><p class="evidence-note" data-empty-state hidden><strong>No projects here yet.</strong> Try another filter or review the full directory.</p></section>`;
+  return `<section class="page-intro"><div class="eyebrow">Project directory</div><h1 class="display">A portfolio of working ideas and real systems.</h1><p class="lede">Browse by context. Public status labels describe each project; confidential and institutional details stay appropriately limited.</p></section><section class="section section-tight"><div class="directory-toolbar"><div class="filter-group" role="group" aria-label="Filter projects">${filterButtons.map(([value, label], index) => `<button class="filter-button" type="button" data-filter="${value}" aria-pressed="${index === 0 ? 'true' : 'false'}">${label}</button>`).join('')}</div><span class="result-count" data-result-count>${projects.length} projects</span></div><div class="directory-grid" data-directory>${directoryProjects.map((project) => renderProjectCard(project, 'h2')).join('')}</div><p class="evidence-note" data-empty-state hidden><strong>No projects here yet.</strong> Try another filter or review the full directory.</p></section>`;
 }
 
 function renderCaseStudy(slug) {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return renderNotFound();
   const links = project.links.length ? `<div class="button-row">${project.links.map((link) => `<span class="button button-primary">${externalLink(link)}</span>`).join('')}</div>` : '';
-  return `<section class="case-study-head"><div class="eyebrow">${escapeHtml(project.publicStatus)}</div><h1 class="display">${escapeHtml(project.name)}</h1><p class="lede">${escapeHtml(project.summary)}</p><div class="case-study-meta"><span>${escapeHtml(project.role)}</span></div></section><section class="section"><div class="case-study-layout"><aside class="case-study-sidebar"><div class="project-meta"><span>Case study</span><span>·</span><span>${escapeHtml(project.shortName)}</span></div><p>${escapeHtml(project.statusDetail)}</p><a class="link-arrow" href="#/work">Back to directory</a></aside><div class="case-study-content"><section><h2>Problem</h2><p>${escapeHtml(project.problem)}</p>${project.slug === 'sapatracker' ? '<figure class="project-evidence"><img src="./public/projects/sapatracker-landing.webp" alt="SapaTracker public landing page" loading="lazy" width="1200" height="750"><figcaption>SapaTracker public landing page</figcaption></figure>' : ''}${project.evidence === 'sanitized' ? '<p class="evidence-note">This case study uses an anonymized name and a high-level workflow.</p>' : ''}</section><section><h2>What I built</h2><ul>${project.requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Technical architecture</h2><p>Illustrative system overview</p><div class="architecture-panel"><div class="architecture-row">${project.architecture.map((node) => `<div class="architecture-node"><small>${escapeHtml(node.label)}</small><strong>${escapeHtml(node.name)}</strong></div>`).join('')}</div><div class="architecture-arrow" aria-hidden="true">↓</div><div class="project-meta">${project.stack.map(escapeHtml).join(' · ')}</div></div></section><section><h2>Engineering decisions</h2><ul>${project.decisions.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Engineering challenges</h2><ul>${project.challenges.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>${project.results ? `<section><h2>Verified work</h2><p>${escapeHtml(project.results)}</p></section>` : ''}<section><h2>Project status</h2><p>${escapeHtml(project.statusDetail)}</p>${links}</section></div></div></section>`;
+  return `<section class="case-study-head"><div class="eyebrow">${escapeHtml(project.publicStatus)}</div><h1 class="display">${escapeHtml(project.name)}</h1><p class="lede">${escapeHtml(project.summary)}</p><div class="case-study-meta"><span>${escapeHtml(project.role)}</span></div></section><section class="section"><div class="case-study-layout"><aside class="case-study-sidebar"><div class="project-meta"><span>Case study</span><span>·</span><span>${escapeHtml(project.shortName)}</span></div><p>${escapeHtml(project.statusDetail)}</p><a class="link-arrow" href="#/work">Back to directory</a></aside><div class="case-study-content"><section><h2>Problem</h2><p>${escapeHtml(project.problem)}</p>${project.slug === 'sapatracker' ? '<figure class="project-evidence"><img src="./public/projects/sapatracker-landing.webp" alt="SapaTracker landing page introducing its finance tracking app" loading="lazy" width="1200" height="446"><figcaption>SapaTracker public landing page</figcaption></figure>' : ''}${project.evidence === 'sanitized' ? '<p class="evidence-note">This case study uses an anonymized name and a high-level workflow.</p>' : ''}</section><section><h2>What I built</h2><ul>${project.requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Technical architecture</h2><p>Illustrative system overview</p><div class="architecture-panel"><div class="architecture-row">${project.architecture.map((node) => `<div class="architecture-node"><small>${escapeHtml(node.label)}</small><strong>${escapeHtml(node.name)}</strong></div>`).join('')}</div><div class="architecture-arrow" aria-hidden="true">↓</div><div class="project-meta">${project.stack.map(escapeHtml).join(' · ')}</div></div></section>${project.decisions.length ? `<section><h2>Engineering decisions</h2><ul>${project.decisions.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>` : ''}${project.challenges.length ? `<section><h2>Engineering challenges</h2><ul>${project.challenges.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>` : ''}${project.results ? `<section><h2>Verified work</h2><p>${escapeHtml(project.results)}</p></section>` : ''}<section><h2>Project status</h2><p>${escapeHtml(project.statusDetail)}</p>${links}</section></div></div></section>`;
 }
 
 function renderContact() {
@@ -213,6 +213,8 @@ function closeMenu() {
   const button = header.querySelector('[data-menu-toggle]');
   nav?.classList.remove('is-open');
   button?.setAttribute('aria-expanded', 'false');
+  button?.setAttribute('aria-label', 'Open navigation');
+  if (button) button.innerHTML = icons.menu;
 }
 
 function filterProjects(filter) {

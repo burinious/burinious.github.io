@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
-import { projects } from '../src/data.js';
+import { projects, homepageProjects, directoryProjects } from '../src/data.js';
 import fs from 'node:fs';
 
 const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const project = (slug) => projects.find((item) => item.slug === slug);
+const featured = ['sapatracker', 'exam-pilot', 'b2b-payments-platform', 'nailfolio', 'bouesti-ai-assistant', 'oju-luxe-hair'];
+assert.deepEqual(homepageProjects.map((item) => item.slug), featured);
+assert.deepEqual(directoryProjects.slice(0, featured.length).map((item) => item.slug), featured);
+assert.equal(new Set(directoryProjects.map((item) => item.slug)).size, projects.length);
 
 const examPilot = project('exam-pilot');
 assert.match(examPilot.summary, /institutional examination scheduling application/i);
