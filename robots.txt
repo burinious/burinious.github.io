@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://burinious.github.io/sitemap.xml

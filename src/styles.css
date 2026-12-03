@@ -251,3 +251,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.technology-strip { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem; margin-top: 2.5rem; color: var(--ink-muted); font-family: var(--mono); font-size: .72rem; }
+.experience-detail { max-width: 45rem; color: var(--ink-muted); font-size: .9rem; }
+.project-evidence { margin: 1.5rem 0 0; }
+.project-evidence img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.project-evidence figcaption { margin-top: .6rem; color: var(--ink-muted); font-size: .8rem; }

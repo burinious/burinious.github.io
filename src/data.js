@@ -15,18 +15,14 @@ export const profile = {
   primaryRole: 'Product Systems Engineer',
   supportingRoles: ['Technical Product Manager', 'Full-Stack Product Builder', 'ICT Operations Manager'],
   currentOrganization: 'Bamidele Olumilua University of Education, Science and Technology',
-  headline: 'I turn complex problems into practical digital systems.',
-  intro: 'I design, develop, and manage digital products, institutional systems, business applications, SaaS platforms, and AI-assisted solutions.',
+  headline: 'I build the systems that businesses and institutions run on.',
+  intro: 'From financial technology and university platforms to SaaS products and intelligent automation, I turn product requirements into reliable software and operational systems.',
   bio: 'My work sits at the seam between product intent and reliable implementation: clarifying the problem, shaping the system, and helping the people around it operate well.',
   email: 'akomolafeayoyinka@gmail.com',
   links: [
     { label: 'GitHub', url: 'https://github.com/burinious' },
     { label: 'LinkedIn', url: 'https://linkedin.com/in/burinious' }
   ],
-  publicEvidence: [
-    'My GitHub profile includes public repositories you can explore.',
-    'Client and institutional case studies describe workflows. Source code, private records and internal screens stay with their owners.'
-  ]
 };
 
 export const capabilities = [
@@ -39,22 +35,25 @@ export const capabilities = [
 
 export const experience = [
   {
-    date: 'Current',
+    date: 'August 2020 – Present',
     title: 'Higher Operations Manager',
     organization: 'Bamidele Olumilua University of Education, Science and Technology',
-    type: 'Institutional work'
+    type: 'Institutional work',
+    achievement: 'Manage university web and e-learning operations and co-developed Exam Pilot for examination scheduling.'
   },
   {
-    date: 'Current',
-    title: 'Founder / Product Builder',
+    date: 'March 2021 – Present',
+    title: 'Founder & Lead Engineer',
     organization: 'Burinious Web Solutions',
-    type: 'Entrepreneurial work'
+    type: 'Entrepreneurial work',
+    achievement: 'Built membership and conference portals with online payments and delivered websites and e-learning systems.'
   },
   {
-    date: 'Current',
-    title: 'Full-stack product development',
-    organization: 'B2B payments sector',
-    type: 'Confidential engagement'
+    date: 'July 2026 – Present',
+    title: 'Full Stack Developer',
+    organization: 'B2B Payments Company',
+    type: 'Confidential engagement',
+    achievement: 'Contributed to customer and staff applications, transaction security and payout workflows.'
   }
 ];
 
@@ -71,9 +70,9 @@ export const projects = [
     stack: ['React', 'Vite', 'Firebase', 'Capacitor (Android)'],
     decisions: ['Enforce per-user data isolation with tested security rules.', 'Support offline saving and a free on-device mode.', 'Keep Android release steps approval-gated.'],
     challenges: ['Balancing privacy, offline use, and optional cloud features in a personal finance workflow.'],
-    results: 'No public performance metrics are claimed; the project is described through its implemented workflows and engineering choices.',
+    results: 'The personal finance app supports budgets, subscription and loan tracking, with offline saving and optional cloud use.',
     statusDetail: 'Personal product in development; web and Android work described at a high level.',
-    links: [], visual: 'tracking', accent: '#172338'
+    links: [{ label: 'Visit SapaTracker', url: 'https://sapatracker.com/' }], visual: 'tracking', accent: '#172338'
   },
   {
     slug: 'b2b-payments-platform', name: 'B2B Payments Platform', shortName: 'B2B Payments',
@@ -87,7 +86,7 @@ export const projects = [
     stack: ['Full-stack product', 'B2B payments', 'Confidential systems'],
     decisions: ['Use only an anonymized project name.', 'Describe system responsibilities without exposing private implementation.', 'Do not publish financial figures, URLs, source code, or screenshots.'],
     challenges: ['Balancing useful case-study detail with confidentiality constraints.'],
-    results: 'No public metrics or outcome claims are included; evidence is intentionally sanitized.',
+    results: 'Contributed to customer and staff workflows, transaction security and payout handling.',
     statusDetail: 'Private/confidential engagement; sanitized description only.',
     links: [], visual: 'payments', accent: '#1e2a22'
   },
@@ -117,7 +116,7 @@ export const projects = [
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
     decisions: ['Keep scheduling, allocation, and publication as distinct steps.', 'Make operational ownership visible.', 'Keep institutional data out of the public case study.'],
     challenges: ['Coordinating timetable changes and operational handoffs without exposing institutional data.'],
-    results: 'No public performance metrics are claimed; this portfolio describes the application boundary and scheduling workflow.',
+    results: 'Co-developed scheduling, hall allocation, timetable publication and exports.',
     statusDetail: 'Institutional examination scheduling application; public details are limited to the system boundary.',
     links: [], visual: 'learning', accent: '#20243c'
   },
@@ -133,7 +132,7 @@ export const projects = [
     stack: ['AI-assisted workflow', 'Knowledge governance', 'Institutional system'],
     decisions: ['Treat the assistant as an interface to owned information.', 'Require draft and review before publishing.', 'Keep it independent from official university service claims.'],
     challenges: ['Keeping source ownership, review dates, and escalation visible in an institutional context.'],
-    results: 'No deployment or adoption claims are made; the public description focuses on governance and workflow.',
+    results: 'The independent prototype brings source attribution and review dates into a governed knowledge workflow.',
     statusDetail: 'Independent prototype for campus information.',
     links: [], visual: 'assistant', accent: '#182b32'
   },
@@ -141,7 +140,7 @@ export const projects = [
     slug: 'bouesti-id-manager', name: 'BOUESTI ID Manager', shortName: 'ID Manager',
     summary: 'An institutional identity workflow focused on managing records and the operational steps around them.',
     publicStatus: 'Institutional workflow',
-    disclosure: 'institutional', status: 'development', evidence: 'pending-confirmation', featured: true,
+    disclosure: 'institutional', status: 'development', evidence: 'pending-confirmation', featured: false,
     role: 'Product and systems contribution',
     problem: 'Support a more coherent identity-management workflow for an institution with many people, records, and operational handoffs.',
     requirements: ['Structured identity records', 'Role-aware operational workflow', 'Safe handling of institutional data'],
@@ -149,14 +148,14 @@ export const projects = [
     stack: ['Institutional workflow', 'Identity records', 'Review and issue'],
     decisions: ['Prioritize correctness and traceability.', 'Keep confidential data out of the portfolio.', 'Show system responsibility rather than fabricated UI screens.'],
     challenges: ['No public screenshots, metrics, or deployment details are included.'],
-    results: 'No public performance or deployment claims are made; the case study is limited to the workflow boundary.',
+    results: '',
     statusDetail: 'Institutional work; public details are intentionally scoped to the workflow.',
     links: [], visual: 'identity', accent: '#22251c'
   },
   {
     slug: 'oju-luxe-hair', name: 'Oju Luxe Hair', shortName: 'Oju Luxe',
     summary: 'A client web experience for making a hair brand discoverable, credible, and easy to contact.',
-    publicStatus: 'Client web experience', disclosure: 'client', status: 'pending', evidence: 'pending-confirmation', featured: false,
+    publicStatus: 'Client web experience', disclosure: 'client', status: 'pending', evidence: 'pending-confirmation', featured: true,
     role: 'Client-facing product contribution',
     problem: 'Translate a brand and its offer into a web experience that supports confidence and enquiry.',
     requirements: ['Brand-led presentation', 'Mobile-first discovery', 'Clear conversion path'],
@@ -164,7 +163,7 @@ export const projects = [
     stack: ['Client web experience', 'Brand presentation', 'Contact flow'],
     decisions: ['Keep the product focused on the client’s real offer.', 'Do not publish unapproved assets.', 'Avoid implying launch or performance without confirmation.'],
     challenges: ['Client approval and public distribution remain restricted.'],
-    results: 'No launch or performance claims are made; the public description is limited to the experience boundary.',
+    results: '',
     statusDetail: 'Client work; public details are limited to the product experience boundary.',
     links: [], visual: 'brand', accent: '#302319'
   },
@@ -180,7 +179,7 @@ export const projects = [
     stack: ['Client web experience', 'Service positioning', 'Conversation path'],
     decisions: ['Use editorial hierarchy to support trust.', 'Keep claims tied to supplied information.', 'Treat the final launch state as unconfirmed until approved.'],
     challenges: ['Client approval and public distribution remain restricted.'],
-    results: 'No launch or performance claims are made; the public description is limited to the experience boundary.',
+    results: '',
     statusDetail: 'Client work; public details are limited to the product experience boundary.',
     links: [], visual: 'advisory', accent: '#222c31'
   },
@@ -211,7 +210,7 @@ export const projects = [
     stack: ['Marketplace', 'Web application', 'Discovery workflow'],
     decisions: ['Keep discovery legible.', 'Treat trust signals as product infrastructure.', 'Hold outcome claims until verified.'],
     challenges: ['Project scope and public distribution details are intentionally limited.'],
-    results: 'No launch or performance claims are made; the project is described as a marketplace concept.',
+    results: '',
     statusDetail: 'Development-stage marketplace concept; public details are intentionally limited.',
     links: [], visual: 'market', accent: '#292319'
   },
@@ -227,10 +226,10 @@ export const projects = [
     stack: ['Storytelling workflow', 'Short-form video', 'Automation'],
     decisions: ['Preserve story context and attribution.', 'Keep the production steps repeatable.', 'Separate project direction from audience or performance claims.'],
     challenges: ['Balancing cultural context, narrative clarity, and repeatable video production.'],
-    results: 'No audience or performance metrics are claimed; the project is described through its storytelling and production workflow.',
+    results: '',
     statusDetail: 'Development-stage Yoruba history and folklore storytelling and automated short-form video project.',
     links: [], visual: 'itano', accent: '#232436'
   }
 ];
 
-export const homepageProjects = projects.filter((project) => project.featured);
+export const homepageProjects = ['sapatracker', 'exam-pilot', 'b2b-payments-platform', 'nailfolio', 'bouesti-ai-assistant', 'oju-luxe-hair'].map((slug) => projects.find((project) => project.slug === slug));
