@@ -35,7 +35,7 @@ The current public GitHub profile and live site were audited as context. The old
 
 ## Resume release
 
-The About and Contact actions use the approved public-safe `Akomolafe-Ayoyinka-Resume.pdf`, hosted on the personal Cloudinary cloud `burinious` in the dedicated `burinious-portfolio` folder. The stable delivery and download URLs are centralized in `src/config.js`; no résumé PDF or Cloudinary secret is stored in the repository or build output. Replacing the Cloudinary asset at the same public ID updates the résumé without rebuilding the site.
+About and Contact currently offer a Resume request by email. Before release, configure the verified dedicated portfolio cloud in `src/config.js` and run `node scripts/check.mjs --release`. Use the stable public ID `resume/Akomolafe-Ayoyinka-Resume` and verify inline PDF delivery and attachment download against the approved file. Future replacements at the same public ID can use Cloudinary cache invalidation without a site rebuild.
 
 ## GitHub Pages deployment
 

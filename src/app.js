@@ -4,7 +4,6 @@ import { resumeConfig } from './config.js';
 const app = document.querySelector('#app');
 const header = document.querySelector('[data-site-header]');
 const footer = document.querySelector('[data-site-footer]');
-const confidentialProjectLabel = 'B2B Payments Platform';
 
 const escapeHtml = (value = '') => String(value)
   .replaceAll('&', '&amp;')
@@ -20,19 +19,6 @@ const icons = {
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>'
-};
-
-const disclosureLabels = {
-  personal: 'Personal product', client: 'Client engagement', institutional: 'Institutional system',
-  employment: 'Employment contribution', confidential: 'Confidential / anonymized', pending: 'Classification pending'
-};
-
-const statusLabels = {
-  active: 'Active', development: 'In development', private: 'Private', archived: 'Archived', pending: 'Status pending'
-};
-
-const evidenceLabels = {
-  'verified-public': 'Public evidence', 'pending-confirmation': 'Evidence pending', sanitized: 'Sanitized evidence'
 };
 
 function currentRoute() {
@@ -86,28 +72,27 @@ function renderFooter() {
 
 function renderVisual(project) {
   const visualTitles = {
-    tracking: 'Make the signal visible', payments: 'State, exception, action', portfolio: 'A better way to be seen', learning: 'Practice with context',
-    assistant: 'Ask. Understand. Act.', identity: 'Trust the record', brand: 'A clearer first impression', advisory: 'Clarity earns trust', bot: 'Small interface, useful work', market: 'Discovery with intent', itano: 'A guided digital path'
+    tracking: 'Make the signal visible', payments: 'State, exception, action', portfolio: 'A better way to be seen', learning: 'Timetables and halls',
+    assistant: 'Ask. Understand. Act.', identity: 'Trust the record', brand: 'A clearer first impression', advisory: 'Clarity earns trust', bot: 'Small interface, useful work', market: 'Discovery with intent', itano: 'From folklore to film'
   };
   const title = visualTitles[project.visual] || project.shortName;
   const graphic = project.visual === 'payments' || project.visual === 'assistant' || project.visual === 'bot'
     ? '<div class="visual-flow"><span>01</span><b>→</b><span>02</span><b>→</b><span>03</span></div>'
     : '<div class="visual-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
   return `<div class="project-visual" style="--visual-bg:${escapeHtml(project.accent)}" aria-label="Illustrative system summary for ${escapeHtml(project.name)}">
-    <div class="visual-topline"><span>${escapeHtml(project.shortName)}</span><span>${escapeHtml(project.evidence === 'pending-confirmation' ? 'evidence pending' : evidenceLabels[project.evidence])}</span></div>
+    <div class="visual-topline"><span>${escapeHtml(project.shortName)}</span></div>
     <div class="visual-title">${escapeHtml(title)}</div>${graphic}
   </div>`;
 }
 
 function renderStatus(project) {
   const statusClass = project.status === 'private' ? 'private' : (project.status === 'pending' || project.evidence === 'pending-confirmation' ? 'pending' : '');
-  return `<span class="status ${statusClass}">${escapeHtml(statusLabels[project.status])}</span>`;
+  return `<span class="status ${statusClass}">${escapeHtml(project.publicStatus)}</span>`;
 }
 
 function renderProjectCard(project) {
   return `<article class="project-card" data-disclosure="${escapeHtml(project.disclosure)}" data-status="${escapeHtml(project.status)}">
     <a href="#/work/${escapeHtml(project.slug)}" aria-label="Read the ${escapeHtml(project.name)} case study">${renderVisual(project)}</a>
-    <div class="project-meta"><span>${escapeHtml(disclosureLabels[project.disclosure])}</span><span>·</span><span>${escapeHtml(evidenceLabels[project.evidence])}</span></div>
     <h3 class="project-title"><a href="#/work/${escapeHtml(project.slug)}">${escapeHtml(project.name)}</a></h3>
     <p class="project-summary">${escapeHtml(project.summary)}</p>
     <div class="project-footer">${renderStatus(project)}<a class="link-arrow" href="#/work/${escapeHtml(project.slug)}">Case study</a></div>
@@ -136,7 +121,7 @@ function renderHome() {
     </section>
 
     <section class="section" aria-labelledby="selected-work-title">
-      <div class="section-head"><div><div class="eyebrow">Selected work</div><h2 id="selected-work-title" class="section-title">Systems with a job to do.</h2></div><p class="section-note">A considered set of products, institutional systems, and confidential work. Every project is labelled by its evidence and release state.</p></div>
+      <div class="section-head"><div><div class="eyebrow">Selected work</div><h2 id="selected-work-title" class="section-title">Systems with a job to do.</h2></div><p class="section-note">A considered set of products, institutional systems, and confidential work. Explore the workflows and engineering decisions behind each one.</p></div>
       <div class="project-grid">${homepageProjects.map(renderProjectCard).join('')}</div>
       <div class="button-row"><a class="link-arrow" href="#/work">View the full project directory</a></div>
     </section>
@@ -162,8 +147,16 @@ function renderContactCta() {
   return `<section class="section section-tight"><div class="contact-panel"><div><div class="eyebrow">Open to useful conversations</div><h2 class="display">Have a complex problem?</h2><p class="lede">If you are building a product, modernising an operation, or making an institutional system more useful, let’s talk about the shape of the work.</p><p class="availability">Open to remote opportunities worldwide.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Email Ayoyinka <span aria-hidden="true">↗</span></a></div></div></section>`;
 }
 
+function renderResumeLinks(primaryClass, secondaryClass) {
+  if (!resumeConfig.url || !resumeConfig.downloadUrl) {
+    return `<a class="${primaryClass}" href="mailto:${escapeHtml(profile.email)}?subject=Resume%20request">Request Resume</a>`;
+  }
+  return `<a class="${primaryClass}" href="${escapeHtml(resumeConfig.downloadUrl)}" download="${escapeHtml(resumeConfig.fileName)}">Download Resume ↓</a>
+    <a class="${secondaryClass}" href="${escapeHtml(resumeConfig.url)}" target="_blank" rel="noreferrer">View Resume ↗</a>`;
+}
+
 function renderAbout() {
-  return `<section class="page-intro"><div class="eyebrow">About Burinious</div><h1 class="display">Engineering is how I make the idea usable.</h1><p class="lede">${escapeHtml(profile.bio)} I bring a builder’s attention to detail and a product person’s attention to purpose.</p><p class="availability">Open to remote opportunities worldwide.</p><div class="button-row"><a class="button button-primary" href="${escapeHtml(resumeConfig.downloadUrl)}" download="${escapeHtml(resumeConfig.fileName)}">Download Resume <span aria-hidden="true">↓</span></a><a class="button button-muted" href="${escapeHtml(resumeConfig.url)}" target="_blank" rel="noreferrer">View Resume <span aria-hidden="true">↗</span></a></div></section>
+  return `<section class="page-intro"><div class="eyebrow">About Burinious</div><h1 class="display">Engineering is how I make the idea usable.</h1><p class="lede">${escapeHtml(profile.bio)} I bring a builder’s attention to detail and a product person’s attention to purpose.</p><p class="availability">Open to remote opportunities worldwide.</p><div class="button-row">${renderResumeLinks('button button-primary', 'button button-muted')}</div></section>
     <section class="section"><div class="capability-layout"><div><div class="eyebrow">Positioning</div><h2 class="section-title">One practice,<br>four lenses.</h2></div><div class="capability-list">${profile.supportingRoles.map((role, index) => `<div class="capability-item"><span class="capability-number">0${index + 1}</span><span class="capability-name">${escapeHtml(role)}</span><span class="capability-detail">A perspective I bring to the same problem</span></div>`).join('')}</div></div></section>
     ${renderExperienceSection()}
     <section class="section section-tight"><div class="section-head"><div><div class="eyebrow">Evidence and boundaries</div><h2 class="section-title">Useful context,<br>carefully shared.</h2></div><p class="section-note">The portfolio separates public evidence, sanitized work, and information that still needs confirmation.</p></div><div class="project-grid">${profile.publicEvidence.map((item, index) => `<article class="project-card" style="grid-column:span 6;min-height:240px"><div class="project-meta"><span>0${index + 1}</span><span>·</span><span>Portfolio note</span></div><h3 class="project-title">${index === 0 ? 'Start with what is observable.' : 'Do not confuse polish with proof.'}</h3><p class="project-summary">${escapeHtml(item)}</p></article>`).join('')}</div></section>`;
@@ -173,18 +166,18 @@ function renderWork() {
   const filterButtons = [
     ['all', 'All work'], ['personal', 'Personal'], ['client', 'Client'], ['institutional', 'Institutional'], ['confidential', 'Confidential']
   ];
-  return `<section class="page-intro"><div class="eyebrow">Project directory</div><h1 class="display">A portfolio of working ideas and real systems.</h1><p class="lede">Browse by context. Projects with pending evidence stay visible, but they do not get presented as launched products.</p></section><section class="section section-tight"><div class="directory-toolbar"><div class="filter-group" role="group" aria-label="Filter projects">${filterButtons.map(([value, label], index) => `<button class="filter-button" type="button" data-filter="${value}" aria-pressed="${index === 0 ? 'true' : 'false'}">${label}</button>`).join('')}</div><span class="result-count" data-result-count>${projects.length} projects</span></div><div class="directory-grid" data-directory>${projects.map(renderProjectCard).join('')}</div><p class="evidence-note" data-empty-state hidden><strong>No projects here yet.</strong> Try another filter or review the full directory.</p></section>`;
+  return `<section class="page-intro"><div class="eyebrow">Project directory</div><h1 class="display">A portfolio of working ideas and real systems.</h1><p class="lede">Browse by context. Public status labels describe each project; confidential and institutional details stay appropriately limited.</p></section><section class="section section-tight"><div class="directory-toolbar"><div class="filter-group" role="group" aria-label="Filter projects">${filterButtons.map(([value, label], index) => `<button class="filter-button" type="button" data-filter="${value}" aria-pressed="${index === 0 ? 'true' : 'false'}">${label}</button>`).join('')}</div><span class="result-count" data-result-count>${projects.length} projects</span></div><div class="directory-grid" data-directory>${projects.map(renderProjectCard).join('')}</div><p class="evidence-note" data-empty-state hidden><strong>No projects here yet.</strong> Try another filter or review the full directory.</p></section>`;
 }
 
 function renderCaseStudy(slug) {
   const project = projects.find((item) => item.slug === slug);
   if (!project) return renderNotFound();
   const links = project.links.length ? `<div class="button-row">${project.links.map((link) => `<span class="button button-primary">${externalLink(link)}</span>`).join('')}</div>` : '';
-  return `<section class="case-study-head"><div class="eyebrow">${escapeHtml(disclosureLabels[project.disclosure])} / ${escapeHtml(evidenceLabels[project.evidence])}</div><h1 class="display">${escapeHtml(project.name)}</h1><p class="lede">${escapeHtml(project.summary)}</p><div class="case-study-meta"><span>${escapeHtml(statusLabels[project.status])}</span><span>·</span><span>${escapeHtml(project.role)}</span></div></section><section class="section"><div class="case-study-layout"><aside class="case-study-sidebar"><div class="project-meta"><span>Case study</span><span>·</span><span>${escapeHtml(project.shortName)}</span></div><p>${escapeHtml(project.statusDetail)}</p><a class="link-arrow" href="#/work">Back to directory</a></aside><div class="case-study-content"><section><h2>Overview</h2><p>${escapeHtml(project.problem)}</p><div class="evidence-note"><strong>Disclosure:</strong><span>${escapeHtml(project.evidence === 'sanitized' ? 'This is an intentionally anonymized description. Private implementation details, financial data, internal URLs, and screenshots are not included.' : project.results)}</span></div></section><section><h2>Product requirements</h2><ul>${project.requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Technical shape</h2><p>The public case study describes the system boundary and engineering intent without exposing proprietary internals.</p><div class="architecture-panel"><div class="architecture-row">${project.architecture.map((node) => `<div class="architecture-node"><small>${escapeHtml(node.label)}</small><strong>${escapeHtml(node.name)}</strong></div>`).join('')}</div><div class="architecture-arrow" aria-hidden="true">↓</div><div class="project-meta">${project.stack.map(escapeHtml).join(' · ')}</div></div></section><section><h2>Engineering decisions</h2><ul>${project.decisions.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Challenges and solutions</h2><ul>${project.challenges.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Results and release state</h2><p>${escapeHtml(project.results)}</p>${links}</section></div></div></section>`;
+  return `<section class="case-study-head"><div class="eyebrow">${escapeHtml(project.publicStatus)}</div><h1 class="display">${escapeHtml(project.name)}</h1><p class="lede">${escapeHtml(project.summary)}</p><div class="case-study-meta"><span>${escapeHtml(project.role)}</span></div></section><section class="section"><div class="case-study-layout"><aside class="case-study-sidebar"><div class="project-meta"><span>Case study</span><span>·</span><span>${escapeHtml(project.shortName)}</span></div><p>${escapeHtml(project.statusDetail)}</p><a class="link-arrow" href="#/work">Back to directory</a></aside><div class="case-study-content"><section><h2>Overview</h2><p>${escapeHtml(project.problem)}</p>${project.evidence === 'sanitized' ? '<p class="evidence-note">This case study uses an anonymized name and a high-level workflow.</p>' : ''}</section><section><h2>Product requirements</h2><ul>${project.requirements.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Technical shape</h2><p>The public case study describes the system boundary and engineering intent without exposing proprietary internals.</p><div class="architecture-panel"><div class="architecture-row">${project.architecture.map((node) => `<div class="architecture-node"><small>${escapeHtml(node.label)}</small><strong>${escapeHtml(node.name)}</strong></div>`).join('')}</div><div class="architecture-arrow" aria-hidden="true">↓</div><div class="project-meta">${project.stack.map(escapeHtml).join(' · ')}</div></div></section><section><h2>Engineering decisions</h2><ul>${project.decisions.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Challenges and solutions</h2><ul>${project.challenges.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section><section><h2>Results and release state</h2><p>${escapeHtml(project.results)}</p>${links}</section></div></div></section>`;
 }
 
 function renderContact() {
-  return `<section class="page-intro"><div class="eyebrow">Contact</div><h1 class="display">Let’s make the next step clearer.</h1><p class="lede">For product engineering, full-stack delivery, technical product management, or ICT systems work, email is the most direct route.</p></section><section class="section"><div class="contact-panel"><div><div class="eyebrow">Direct line</div><h2 class="display">${escapeHtml(profile.email)}</h2><p class="lede">Open to remote opportunities worldwide.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Send an email <span aria-hidden="true">↗</span></a><a class="contact-link" href="${escapeHtml(resumeConfig.downloadUrl)}" download="${escapeHtml(resumeConfig.fileName)}">Download Resume <span aria-hidden="true">↓</span></a><a class="contact-link" href="${escapeHtml(resumeConfig.url)}" target="_blank" rel="noreferrer">View Resume <span aria-hidden="true">↗</span></a></div></div></section>`;
+  return `<section class="page-intro"><div class="eyebrow">Contact</div><h1 class="display">Let’s make the next step clearer.</h1><p class="lede">For product engineering, full-stack delivery, technical product management, or ICT systems work, email is the most direct route.</p></section><section class="section"><div class="contact-panel"><div><div class="eyebrow">Direct line</div><h2 class="display">${escapeHtml(profile.email)}</h2><p class="lede">Open to remote opportunities worldwide.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Send an email <span aria-hidden="true">↗</span></a>${renderResumeLinks('contact-link', 'contact-link')}</div></div></section>`;
 }
 
 function renderNotFound() {
@@ -243,7 +236,7 @@ function render() {
   renderHeader();
   renderFooter();
   bindInteractions();
-  document.title = path.startsWith('/work/') ? `${projects.find((project) => project.slug === path.slice('/work/'.length))?.name || confidentialProjectLabel} — Burinious` : path === '/' ? 'Burinious — Product Systems Engineer' : `${path.slice(1).replace(/-/g, ' ')} — Burinious`;
+  document.title = path.startsWith('/work/') ? `${projects.find((project) => project.slug === path.slice('/work/'.length))?.name || 'Page not found'} — Burinious` : path === '/' ? 'Burinious — Product Systems Engineer' : `${path.slice(1).replace(/-/g, ' ')} — Burinious`;
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 

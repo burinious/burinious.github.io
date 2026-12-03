@@ -13,9 +13,8 @@ const forbiddenClaims = [/\b\d+\s*\+?\s*(years?|clients?|projects?|awards?)\b/i,
 const errors = [];
 
 if (resumeConfig.fileName !== 'Akomolafe-Ayoyinka-Resume.pdf') errors.push('Public résumé filename does not match the approved name.');
-if (!/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/(?:image|raw)\/upload\//i.test(resumeConfig.url)) errors.push('Résumé view URL must be a public HTTPS Cloudinary delivery URL.');
-if (!/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/(?:image|raw)\/upload\/fl_attachment:/i.test(resumeConfig.downloadUrl)) errors.push('Résumé download URL must be a public HTTPS Cloudinary attachment URL.');
-if (fs.existsSync(path.join(root, 'public', 'cv.pdf'))) errors.push('Repository résumé PDF must remain hosted on Cloudinary, not in public/.');
+if (process.argv.includes('--release') && !(resumeConfig.url && resumeConfig.downloadUrl)) errors.push('Dedicated portfolio Resume delivery has not been configured.');
+if (fs.readdirSync(path.join(root, 'public'), { recursive: true }).some(name => /\.pdf$/i.test(name))) errors.push('Repository résumé PDF must remain hosted on Cloudinary, not in public/.');
 
 for (const relativePath of requiredFiles) {
   if (!fs.existsSync(path.join(root, relativePath))) errors.push(`Missing required file: ${relativePath}`);
