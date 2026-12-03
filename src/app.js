@@ -1,4 +1,5 @@
 import { capabilities, experience, homepageProjects, profile, projects } from './data.js';
+import { resumeConfig } from './config.js';
 
 const app = document.querySelector('#app');
 const header = document.querySelector('[data-site-header]');
@@ -76,7 +77,7 @@ function navLink(path, label, current, key) {
 
 function renderFooter() {
   footer.innerHTML = `
-    <p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)} / ${escapeHtml(profile.location)}</p>
+    <p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)}</p>
     <div class="footer-links">
       ${profile.links.map(externalLink).join('')}
       <a href="#/contact">Start a conversation <span aria-hidden="true">↗</span></a>
@@ -158,11 +159,11 @@ function renderManifesto() {
 }
 
 function renderContactCta() {
-  return `<section class="section section-tight"><div class="contact-panel"><div><div class="eyebrow">Open to useful conversations</div><h2 class="display">Have a complex problem?</h2><p class="lede">If you are building a product, modernising an operation, or making an institutional system more useful, let’s talk about the shape of the work.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Email Ayoyinka <span aria-hidden="true">↗</span></a></div></div></section>`;
+  return `<section class="section section-tight"><div class="contact-panel"><div><div class="eyebrow">Open to useful conversations</div><h2 class="display">Have a complex problem?</h2><p class="lede">If you are building a product, modernising an operation, or making an institutional system more useful, let’s talk about the shape of the work.</p><p class="availability">Open to remote opportunities worldwide.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Email Ayoyinka <span aria-hidden="true">↗</span></a></div></div></section>`;
 }
 
 function renderAbout() {
-  return `<section class="page-intro"><div class="eyebrow">About Burinious</div><h1 class="display">Engineering is how I make the idea usable.</h1><p class="lede">${escapeHtml(profile.bio)} I bring a builder’s attention to detail and a product person’s attention to purpose.</p><div class="button-row"><a class="button button-primary" href="./public/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a><a class="button button-muted" href="#/contact">Get in touch</a></div></section>
+  return `<section class="page-intro"><div class="eyebrow">About Burinious</div><h1 class="display">Engineering is how I make the idea usable.</h1><p class="lede">${escapeHtml(profile.bio)} I bring a builder’s attention to detail and a product person’s attention to purpose.</p><p class="availability">Open to remote opportunities worldwide.</p><div class="button-row"><a class="button button-primary" href="${escapeHtml(resumeConfig.downloadUrl)}" download="${escapeHtml(resumeConfig.fileName)}">Download Resume <span aria-hidden="true">↓</span></a><a class="button button-muted" href="${escapeHtml(resumeConfig.url)}" target="_blank" rel="noreferrer">View Resume <span aria-hidden="true">↗</span></a></div></section>
     <section class="section"><div class="capability-layout"><div><div class="eyebrow">Positioning</div><h2 class="section-title">One practice,<br>four lenses.</h2></div><div class="capability-list">${profile.supportingRoles.map((role, index) => `<div class="capability-item"><span class="capability-number">0${index + 1}</span><span class="capability-name">${escapeHtml(role)}</span><span class="capability-detail">A perspective I bring to the same problem</span></div>`).join('')}</div></div></section>
     ${renderExperienceSection()}
     <section class="section section-tight"><div class="section-head"><div><div class="eyebrow">Evidence and boundaries</div><h2 class="section-title">Useful context,<br>carefully shared.</h2></div><p class="section-note">The portfolio separates public evidence, sanitized work, and information that still needs confirmation.</p></div><div class="project-grid">${profile.publicEvidence.map((item, index) => `<article class="project-card" style="grid-column:span 6;min-height:240px"><div class="project-meta"><span>0${index + 1}</span><span>·</span><span>Portfolio note</span></div><h3 class="project-title">${index === 0 ? 'Start with what is observable.' : 'Do not confuse polish with proof.'}</h3><p class="project-summary">${escapeHtml(item)}</p></article>`).join('')}</div></section>`;
@@ -183,7 +184,7 @@ function renderCaseStudy(slug) {
 }
 
 function renderContact() {
-  return `<section class="page-intro"><div class="eyebrow">Contact</div><h1 class="display">Let’s make the next step clearer.</h1><p class="lede">For product engineering, full-stack delivery, technical product management, or ICT systems work, email is the most direct route.</p></section><section class="section"><div class="contact-panel"><div><div class="eyebrow">Direct line</div><h2 class="display">${escapeHtml(profile.email)}</h2><p class="lede">I work globally and collaborate with teams across time zones.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Send an email <span aria-hidden="true">↗</span></a><a class="contact-link" href="./public/cv.pdf" download>Download CV <span aria-hidden="true">↓</span></a></div></div></section>`;
+  return `<section class="page-intro"><div class="eyebrow">Contact</div><h1 class="display">Let’s make the next step clearer.</h1><p class="lede">For product engineering, full-stack delivery, technical product management, or ICT systems work, email is the most direct route.</p></section><section class="section"><div class="contact-panel"><div><div class="eyebrow">Direct line</div><h2 class="display">${escapeHtml(profile.email)}</h2><p class="lede">Open to remote opportunities worldwide.</p></div><div class="contact-links">${profile.links.map(externalLink).join('')}<a class="contact-link" href="mailto:${escapeHtml(profile.email)}">Send an email <span aria-hidden="true">↗</span></a><a class="contact-link" href="${escapeHtml(resumeConfig.downloadUrl)}" download="${escapeHtml(resumeConfig.fileName)}">Download Resume <span aria-hidden="true">↓</span></a><a class="contact-link" href="${escapeHtml(resumeConfig.url)}" target="_blank" rel="noreferrer">View Resume <span aria-hidden="true">↗</span></a></div></div></section>`;
 }
 
 function renderNotFound() {

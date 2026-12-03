@@ -14,7 +14,6 @@ export const profile = {
   brand: 'Burinious',
   primaryRole: 'Product Systems Engineer',
   supportingRoles: ['Technical Product Manager', 'Full-Stack Product Builder', 'ICT Operations Manager'],
-  location: 'Remote',
   currentOrganization: 'Bamidele Olumilua University of Education, Science and Technology',
   headline: 'I turn complex problems into practical digital systems.',
   intro: 'I design, develop, and manage digital products, institutional systems, business applications, SaaS platforms, and AI-assisted solutions.',

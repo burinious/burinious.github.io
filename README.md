@@ -33,16 +33,16 @@ The project directory contains the eleven named projects from the brief. Six are
 
 The current public GitHub profile and live site were audited as context. The older site’s legacy numeric claims and generic testimonials were not carried forward.
 
-## CV release
+## Resume release
 
-The About and Contact download buttons point to the approved `public/cv.pdf`.
+The About and Contact actions use the approved public-safe `Akomolafe-Ayoyinka-Resume.pdf`, hosted on the personal Cloudinary cloud `burinious` in the dedicated `burinious-portfolio` folder. The stable delivery and download URLs are centralized in `src/config.js`; no résumé PDF or Cloudinary secret is stored in the repository or build output. Replacing the Cloudinary asset at the same public ID updates the résumé without rebuilding the site.
 
 ## GitHub Pages deployment
 
 1. Add any cleared project screenshots.
 2. Run `npm.cmd test`, `npm.cmd run check`, and `npm.cmd run build`.
 3. Publish the repository root through GitHub Pages, or publish the `dist/` directory using the repository’s chosen Pages workflow.
-4. Verify the deployed URL, hash routes, CV download, theme switch, and external links.
+4. Verify the deployed URL, hash routes, Resume view/download, theme switch, and external links.
 
 No deployment or production merge was performed in this session.
 

@@ -110,6 +110,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .link-arrow:hover::after { transform: translate(3px, -3px); }
 
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 2rem; }
+.availability { color: var(--muted); font-size: .88rem; letter-spacing: .02em; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: .65rem 1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: transparent; font-family: var(--mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
 .button:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
 .button-primary { border-color: var(--accent-strong); background: var(--accent-strong); color: #fff; }

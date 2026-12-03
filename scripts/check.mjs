@@ -2,14 +2,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allowedDisclosures, allowedEvidenceStates, allowedStatuses, profile, projects } from '../src/data.js';
+import { resumeConfig } from '../src/config.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requiredFiles = [
   'index.html', 'src/app.js', 'src/data.js', 'src/styles.css', 'public/favicon.svg',
-  'public/robots.txt', 'public/sitemap.xml', 'public/cv.pdf'
+  'public/robots.txt', 'public/sitemap.xml', 'src/config.js'
 ];
 const forbiddenClaims = [/\b\d+\s*\+?\s*(years?|clients?|projects?|awards?)\b/i, /InternoPay/i, /105\s+happy/i, /70\s+completed/i];
 const errors = [];
+
+if (resumeConfig.fileName !== 'Akomolafe-Ayoyinka-Resume.pdf') errors.push('Public résumé filename does not match the approved name.');
+if (!/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/(?:image|raw)\/upload\//i.test(resumeConfig.url)) errors.push('Résumé view URL must be a public HTTPS Cloudinary delivery URL.');
+if (!/^https:\/\/res\.cloudinary\.com\/[a-z0-9_-]+\/(?:image|raw)\/upload\/fl_attachment:/i.test(resumeConfig.downloadUrl)) errors.push('Résumé download URL must be a public HTTPS Cloudinary attachment URL.');
+if (fs.existsSync(path.join(root, 'public', 'cv.pdf'))) errors.push('Repository résumé PDF must remain hosted on Cloudinary, not in public/.');
 
 for (const relativePath of requiredFiles) {
   if (!fs.existsSync(path.join(root, relativePath))) errors.push(`Missing required file: ${relativePath}`);
@@ -34,6 +40,13 @@ for (const relativePath of ['index.html', 'src/app.js', 'src/data.js', 'README.m
   for (const pattern of forbiddenClaims) {
     if (pattern.test(content)) errors.push(`Unsupported legacy claim found in ${relativePath}: ${pattern}`);
   }
+}
+
+const publicSource = ['index.html', 'src/app.js', 'src/data.js', 'README.md']
+  .map((relativePath) => fs.existsSync(path.join(root, relativePath)) ? fs.readFileSync(path.join(root, relativePath), 'utf8') : '')
+  .join('\n');
+for (const pattern of [/\bNigeria\b/i, /addressLocality/i, /addressCountry/i, /residential address/i]) {
+  if (pattern.test(publicSource)) errors.push(`Personal location metadata or reference found: ${pattern}`);
 }
 
 if (errors.length) {
