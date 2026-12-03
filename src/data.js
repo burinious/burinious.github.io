@@ -47,7 +47,7 @@ export const experience = [
   {
     date: 'Current',
     title: 'Founder / Product Builder',
-    organization: 'B Web Solutions',
+    organization: 'Burinious Web Solutions (B Web Solutions)',
     type: 'Entrepreneurial work'
   },
   {
