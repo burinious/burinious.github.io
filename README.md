@@ -35,7 +35,7 @@ The current public GitHub profile and live site were audited as context. The old
 
 ## Resume release
 
-About and Contact currently offer a Resume request by email. Before release, configure the verified dedicated portfolio cloud in `src/config.js` and run `node scripts/check.mjs --release`. Use the stable public ID `resume/Akomolafe-Ayoyinka-Resume` and verify inline PDF delivery and attachment download against the approved file. Future replacements at the same public ID can use Cloudinary cache invalidation without a site rebuild.
+About and Contact use the Cloudinary delivery URLs in `src/config.js`. The current public ID is `Akomolafe_Ayoyinka_CV_ahz4hg`. Verify inline PDF delivery and attachment download against the approved file before release. Future replacements at the same public ID can use Cloudinary cache invalidation without a site rebuild.
 
 ## GitHub Pages deployment
 

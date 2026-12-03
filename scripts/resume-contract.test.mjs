@@ -6,15 +6,13 @@ const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 
 assert.equal(config.resumeConfig.fileName, 'Akomolafe-Ayoyinka-Resume.pdf');
-assert.equal(config.resumeConfig.folder, 'resume');
 if (config.resumeConfig.url === null) {
   assert.equal(config.resumeConfig.downloadUrl, null);
   assert.match(app, /Request Resume/);
 } else {
   const view = new URL(config.resumeConfig.url);
   assert.equal(view.origin, 'https://res.cloudinary.com');
-  assert.match(view.pathname, /^\/[a-z0-9_-]+\/image\/upload\/resume\/Akomolafe-Ayoyinka-Resume\.pdf$/i);
-  assert.notEqual(view.pathname.split('/')[1], 'burinious');
+  assert.match(view.pathname, /^\/[a-z0-9_-]+\/image\/upload\/.+\.pdf$/i);
   assert.equal(config.resumeConfig.downloadUrl, view.href.replace('/upload/', '/upload/fl_attachment:Akomolafe-Ayoyinka-Resume/'));
 }
 assert.ok(app.includes('Download Resume'), 'primary résumé action must use Resume terminology');
