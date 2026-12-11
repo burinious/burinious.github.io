@@ -12,6 +12,7 @@ fs.mkdirSync(dist, { recursive: true });
 fs.cpSync(path.join(root, 'index.html'), path.join(dist, 'index.html'));
 fs.cpSync(path.join(root, 'robots.txt'), path.join(dist, 'robots.txt'));
 fs.cpSync(path.join(root, 'sitemap.xml'), path.join(dist, 'sitemap.xml'));
+fs.cpSync(path.join(root, 'CNAME'), path.join(dist, 'CNAME'));
 fs.cpSync(path.join(root, 'src'), path.join(dist, 'src'), { recursive: true });
 fs.cpSync(path.join(root, 'public'), path.join(dist, 'public'), { recursive: true });
 

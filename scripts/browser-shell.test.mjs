@@ -4,7 +4,10 @@ import { resumeConfig } from '../src/config.js';
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const app = fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8');
+const verificationTag = '<meta name="business-profile-verification" content="kskNQoNT67XXR7c5fWgbybqL0__fmvXuB9nASv4JCFU">';
 
+assert.ok(html.includes('<meta charset="UTF-8" />\n    ' + verificationTag), 'head must keep the ChatGPT Business Profile verification tag directly below charset');
+assert.ok(html.includes('https://burinious.com/'), 'browser shell must use the custom domain');
 assert.ok(html.includes('<link rel="stylesheet" href="./src/styles.css"'), 'the browser shell must load CSS as a stylesheet');
 assert.ok(!app.includes("import './styles.css'"), 'native browser modules must not import CSS as JavaScript');
 assert.ok(app.includes('Download Resume'), 'portfolio download action must use Resume terminology');

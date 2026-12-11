@@ -7,7 +7,7 @@ import { resumeConfig } from '../src/config.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requiredFiles = [
   'index.html', 'src/app.js', 'src/data.js', 'src/styles.css', 'public/favicon.svg',
-  'public/robots.txt', 'public/sitemap.xml', 'src/config.js'
+  'public/robots.txt', 'public/sitemap.xml', 'src/config.js', 'CNAME'
 ];
 const forbiddenClaims = [/\b\d+\s*\+?\s*(years?|clients?|projects?|awards?)\b/i, /InternoPay/i, /105\s+happy/i, /70\s+completed/i];
 const errors = [];
@@ -18,6 +18,9 @@ if (fs.readdirSync(path.join(root, 'public'), { recursive: true }).some(name => 
 
 for (const relativePath of requiredFiles) {
   if (!fs.existsSync(path.join(root, relativePath))) errors.push(`Missing required file: ${relativePath}`);
+}
+if (fs.existsSync(path.join(root, 'CNAME')) && fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim() !== 'burinious.com') {
+  errors.push('CNAME must contain only burinious.com.');
 }
 
 if (profile.primaryRole !== 'Product Systems Engineer') errors.push('Primary role does not match the approved positioning.');

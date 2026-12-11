@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://burinious.github.io/sitemap.xml
+Sitemap: https://burinious.com/sitemap.xml
