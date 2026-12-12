@@ -8,7 +8,7 @@ const verificationTag = '<meta name="business-profile-verification" content="ksk
 
 assert.ok(html.includes('<meta charset="UTF-8" />\n    ' + verificationTag), 'head must keep the ChatGPT Business Profile verification tag directly below charset');
 assert.ok(html.includes('https://burinious.com/'), 'browser shell must use the custom domain');
-assert.ok(html.includes('<link rel="stylesheet" href="./src/styles.css"'), 'the browser shell must load CSS as a stylesheet');
+assert.ok(html.includes('<link rel="stylesheet" href="./src/styles.css?v=ecosystem-1"'), 'the browser shell must load CSS as a stylesheet');
 assert.ok(!app.includes("import './styles.css'"), 'native browser modules must not import CSS as JavaScript');
 assert.ok(app.includes('Download Resume'), 'portfolio download action must use Resume terminology');
 assert.ok(app.includes('View Resume'), 'portfolio view action must use Resume terminology');
