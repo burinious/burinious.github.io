@@ -22,6 +22,7 @@ const icons = {
 };
 
 function currentRoute() {
+  if (/\/technologies(?:\/index\.html|\/)?$/.test(window.location.pathname)) return '/technologies';
   const raw = window.location.hash.replace(/^#/, '') || '/';
   const [path] = raw.split('?');
   return path.startsWith('/') ? path : `/${path}`;
@@ -38,14 +39,15 @@ function renderHeader() {
   const theme = document.documentElement.dataset.theme || 'dark';
   const themeLabel = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
   header.innerHTML = `
-    <a class="brand" href="#/" aria-label="B Burinious / systems home">
+    <a class="brand" href="./#/" aria-label="Burinious home">
       <span class="brand-mark" aria-hidden="true">B</span>
       <span class="brand-word">Burinious</span>
-      <span class="brand-sub" aria-hidden="true">/ systems</span>
+      <span class="brand-sub" aria-hidden="true">${current === "technologies" ? "/ technologies" : ""}</span>
     </a>
     <nav class="site-nav" data-nav aria-label="Primary navigation">
       ${navLink('/', 'Home', current, 'home')}
-      ${navLink('/about', 'About', current, 'about')}
+      <a href="./technologies/"${current === 'technologies' ? ' aria-current="page"' : ''}>Technologies</a>
+      ${navLink('/portfolio', 'Founder', current, 'portfolio')}
       ${navLink('/work', 'Work', current, 'work')}
       ${navLink('/contact', 'Contact', current, 'contact')}
     </nav>
@@ -57,7 +59,7 @@ function renderHeader() {
 }
 
 function navLink(path, label, current, key) {
-  const href = path === '/' ? '#/' : `#${path}`;
+  const href = path === '/' ? './#/' : `./#${path}`;
   return `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
 }
 
@@ -66,7 +68,7 @@ function renderFooter() {
     <p>© ${new Date().getFullYear()} ${escapeHtml(profile.name)}</p>
     <div class="footer-links">
       ${profile.links.map(externalLink).join('')}
-      <a href="#/contact">Start a conversation <span aria-hidden="true">↗</span></a>
+      <a href="./#/contact">Start a conversation <span aria-hidden="true">↗</span></a>
     </div>`;
 }
 
@@ -99,7 +101,59 @@ function renderProjectCard(project, heading = 'h3') {
   </article>`;
 }
 
-function renderHome() {
+function renderBusinessHome() {
+  return `
+    <section class="hero ecosystem-hero" aria-labelledby="ecosystem-title">
+      <div class="eyebrow">Burinious</div>
+      <h1 id="ecosystem-title" class="display">Businesses built<br>around <em>useful work.</em></h1>
+      <p class="lede">Our first business, Burinious Technologies, builds websites, software, and automation for businesses and institutions.</p>
+      <div class="button-row"><a class="button button-primary" href="./technologies/">Explore Burinious Technologies <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="section section-tight" aria-labelledby="businesses-title">
+      <h2 id="businesses-title" class="section-title">Our businesses</h2>
+      <div class="ecosystem-grid">
+        <a class="ecosystem-card" href="./technologies/">
+          <span class="eyebrow">Technology</span>
+          <h3>Burinious Technologies</h3>
+          <p>Websites, portals, custom software, and workflow automation.</p>
+          <span class="link-arrow">Explore the business</span>
+        </a>
+        <a class="ecosystem-card" href="./#/portfolio">
+          <span class="eyebrow">Founder</span>
+          <h3>Ayoyinka Akomolafe</h3>
+          <p>Explore the founder’s work in software, digital products, and institutional systems.</p>
+          <span class="link-arrow">See founder portfolio</span>
+        </a>
+      </div>
+    </section>`;
+}
+
+function renderTechnologies() {
+  return `
+    <section class="hero ecosystem-hero" aria-labelledby="technologies-title">
+      <div class="eyebrow">Burinious Technologies</div>
+      <h1 id="technologies-title" class="display">Websites and software<br><em>that work for you.</em></h1>
+      <p class="lede">We build and improve websites, portals, and internal tools for businesses and institutions.</p>
+      <div class="button-row"><a class="button button-primary" href="mailto:${escapeHtml(profile.email)}?subject=${encodeURIComponent("Burinious Technologies project enquiry")}">Start a project <span aria-hidden="true">↗</span></a><a class="button button-muted" href="./technologies/#services">Explore services</a></div>
+    </section>
+    <section id="services" class="section section-tight" aria-labelledby="services-title">
+      <h2 id="services-title" class="section-title">Services</h2>
+      <div class="ecosystem-grid ecosystem-services">
+        <article class="ecosystem-card"><h3>Websites &amp; CMS</h3><p>Build or modernise your website and make day-to-day updates easier.</p></article>
+        <article class="ecosystem-card"><h3>Portals &amp; web apps</h3><p>Give customers, staff, or students one place to get things done.</p></article>
+        <article class="ecosystem-card"><h3>Workflow automation</h3><p>Reduce repetitive work by connecting tools and automating routine steps.</p></article>
+      </div>
+    </section>
+    <section class="section section-tight" aria-labelledby="products-title">
+      <h2 id="products-title" class="section-title">Our products</h2>
+      <a class="ecosystem-card ecosystem-product" href="https://sapatracker.com/">
+        <img src="./public/projects/sapatracker-landing.webp" alt="SapaTracker product website" loading="lazy" width="1200" height="446">
+        <div><h3>SapaTracker</h3><p>Track spending, plan budgets, and keep up with subscriptions.</p><span class="link-arrow">Visit SapaTracker</span></div>
+      </a>
+    </section>`;
+}
+
+function renderPortfolio() {
   return `
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-grid">
@@ -233,17 +287,20 @@ function filterProjects(filter) {
 
 function render() {
   const path = currentRoute();
-  const view = path === '/' ? renderHome() : path === '/about' ? renderAbout() : path === '/work' ? renderWork() : path === '/contact' ? renderContact() : path.startsWith('/work/') ? renderCaseStudy(path.slice('/work/'.length)) : renderNotFound();
+  const view = path === '/' ? renderBusinessHome() : path === '/technologies' ? renderTechnologies() : path === '/portfolio' ? renderPortfolio() : path === '/about' ? renderAbout() : path === '/work' ? renderWork() : path === '/contact' ? renderContact() : path.startsWith('/work/') ? renderCaseStudy(path.slice('/work/'.length)) : renderNotFound();
   app.innerHTML = view;
+  app.classList.toggle('ecosystem-page', path === '/' || path === '/technologies');
   renderHeader();
   renderFooter();
   bindInteractions();
-  document.title = path.startsWith('/work/') ? `${projects.find((project) => project.slug === path.slice('/work/'.length))?.name || 'Page not found'} — Burinious` : path === '/' ? 'Burinious — Product Systems Engineer' : `${path.slice(1).replace(/-/g, ' ')} — Burinious`;
+  document.title = path.startsWith('/work/') ? `${projects.find((project) => project.slug === path.slice('/work/'.length))?.name || 'Page not found'} — Burinious` : path === '/' ? 'Burinious — Our Businesses' : path === '/technologies' ? 'Burinious Technologies — Websites, Software & Automation' : path === '/portfolio' ? 'Ayoyinka Akomolafe — Founder Portfolio' : `${path.slice(1).replace(/-/g, ' ')} — Burinious`;
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 const savedTheme = localStorage.getItem('burinious-theme');
 if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => {
+  if (currentRoute() !== '/technologies') render();
+});
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
 render();

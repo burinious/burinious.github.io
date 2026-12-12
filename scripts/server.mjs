@@ -14,7 +14,7 @@ const types = {
 
 const server = http.createServer((request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, `http://${request.headers.host}`).pathname);
-  const requestedFile = path.resolve(directory, `.${pathname === '/' ? '/index.html' : pathname}`);
+  const requestedFile = path.resolve(directory, `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`);
   const relative = path.relative(directory, requestedFile);
   if (relative.startsWith('..') || path.isAbsolute(relative)) {
     response.writeHead(403, { 'content-type': 'text/plain; charset=utf-8' });

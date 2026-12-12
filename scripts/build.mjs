@@ -15,5 +15,6 @@ fs.cpSync(path.join(root, 'sitemap.xml'), path.join(dist, 'sitemap.xml'));
 fs.cpSync(path.join(root, 'CNAME'), path.join(dist, 'CNAME'));
 fs.cpSync(path.join(root, 'src'), path.join(dist, 'src'), { recursive: true });
 fs.cpSync(path.join(root, 'public'), path.join(dist, 'public'), { recursive: true });
+fs.cpSync(path.join(root, "technologies"), path.join(dist, "technologies"), { recursive: true });
 
 console.log(`Static build created at ${path.relative(root, dist)}/`);
