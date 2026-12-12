@@ -1,0 +1,1 @@
+import{j as t}from"./index-CI50RGhM.js";import"./vendor-CDT8hKg_.js";import{S as r,C as o}from"./HomeSections-B1ipZTIt.js";import"./Bolt-x1yddy4H.js";import"./School-BExyDwK_.js";import"./CheckCircle-C5ZiYFiM.js";import"./Email-J9fmKO4c.js";function c(){return t.jsxs(t.Fragment,{children:[t.jsx(r,{}),t.jsx(o,{})]})}export{c as default};

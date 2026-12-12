@@ -2,4 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://burinious.com/</loc></url>
   <url><loc>https://burinious.com/technologies/</loc></url>
+  <url><loc>https://burinious.com/technologies/services/</loc></url>
+  <url><loc>https://burinious.com/technologies/products/</loc></url>
+  <url><loc>https://burinious.com/technologies/projects/</loc></url>
+  <url><loc>https://burinious.com/technologies/playground/</loc></url>
+  <url><loc>https://burinious.com/technologies/marketplace/</loc></url>
+  <url><loc>https://burinious.com/technologies/community/</loc></url>
+  <url><loc>https://burinious.com/technologies/about/</loc></url>
+  <url><loc>https://burinious.com/technologies/contact/</loc></url>
+  <url><loc>https://burinious.com/technologies/request-website/</loc></url>
 </urlset>
